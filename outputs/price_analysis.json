@@ -1,0 +1,105 @@
+{
+ "price_stats": {
+  "start": "2025-12-11",
+  "end": "2026-12-10",
+  "days": 365,
+  "first": 13370.26,
+  "last": 13228.08,
+  "min": 12612.25,
+  "max": 18436.58,
+  "return_365d_pct": -1.06,
+  "last_30d_change_pct": -8.69,
+  "daily_vol_pct": 1.587,
+  "max_drawdown_pct": -31.59,
+  "worst_30d_change_pct": -14.97,
+  "best_30d_change_pct": 33.4
+ },
+ "reward_cost_swing": {
+  "reward_inr": 130.0,
+  "window_days": 30,
+  "mg_denominated_cost_change_pct": {
+   "p5": -10.11,
+   "median": -0.81,
+   "p95": 13.3,
+   "worst": 33.4
+  },
+  "rupee_denominated_cost_change_pct": 0.0
+ },
+ "sip_underwater": {
+  "low": {
+   "spread": 0.025,
+   "by_horizon_days": {
+    "7": {
+     "share_in_loss": 0.972,
+     "median_pnl_pct": -5.49,
+     "n_start_dates": 358
+    },
+    "30": {
+     "share_in_loss": 0.907,
+     "median_pnl_pct": -6.01,
+     "n_start_dates": 335
+    },
+    "90": {
+     "share_in_loss": 0.935,
+     "median_pnl_pct": -7.08,
+     "n_start_dates": 275
+    },
+    "180": {
+     "share_in_loss": 0.957,
+     "median_pnl_pct": -8.71,
+     "n_start_dates": 185
+    }
+   }
+  },
+  "base": {
+   "spread": 0.04,
+   "by_horizon_days": {
+    "7": {
+     "share_in_loss": 0.989,
+     "median_pnl_pct": -6.95,
+     "n_start_dates": 358
+    },
+    "30": {
+     "share_in_loss": 0.943,
+     "median_pnl_pct": -7.46,
+     "n_start_dates": 335
+    },
+    "90": {
+     "share_in_loss": 0.967,
+     "median_pnl_pct": -8.51,
+     "n_start_dates": 275
+    },
+    "180": {
+     "share_in_loss": 0.978,
+     "median_pnl_pct": -10.12,
+     "n_start_dates": 185
+    }
+   }
+  },
+  "high": {
+   "spread": 0.06,
+   "by_horizon_days": {
+    "7": {
+     "share_in_loss": 0.997,
+     "median_pnl_pct": -8.89,
+     "n_start_dates": 358
+    },
+    "30": {
+     "share_in_loss": 0.97,
+     "median_pnl_pct": -9.38,
+     "n_start_dates": 335
+    },
+    "90": {
+     "share_in_loss": 0.989,
+     "median_pnl_pct": -10.41,
+     "n_start_dates": 275
+    },
+    "180": {
+     "share_in_loss": 1.0,
+     "median_pnl_pct": -11.99,
+     "n_start_dates": 185
+    }
+   }
+  }
+ }
+}
