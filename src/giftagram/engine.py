@@ -50,6 +50,9 @@ class Gift:
     reject_reason: str | None = None
     held: list[tuple[str, str, float]] = field(default_factory=list)   # (user_id, milestone, inr) awaiting PAN
     paid_keys: list[str] = field(default_factory=list)
+    paid_inr: float = 0.0
+    claimed_at: datetime | None = None
+    step_up: bool = False       # created while the flag-rate step-up was active: all rewards held for PAN
 
 
 def _iso(ts: datetime) -> str:
@@ -73,6 +76,8 @@ class Engine:
         self.unlocked: set[str] = set()
         self.reversed: set[str] = set()
         self.paused: str | None = None
+        self.step_up = False
+        self.suspended: set[str] = set()
         self.c = dict(sent=0, claim_attempts=0, claimed=0, rejected=0, first_buy=0, day7=0, completed=0,
                       expired=0, unpaid_inr=0.0)
         self.reject_reasons: dict[str, int] = {}
@@ -88,6 +93,8 @@ class Engine:
             return False, f"paused:{self.paused}"
         s = self.users.get(sender_id)
         r = self.cfg.rewards
+        if sender_id in self.suspended:
+            return False, "sender_suspended"
         if s is None or not s.existing or s.lifetime_buy_inr < r.sender_min_lifetime_buy_inr:
             return False, "sender_ineligible"
         recent = [t for t in self.sent_log.get(sender_id, []) if ts - t < timedelta(days=30)]
@@ -100,7 +107,7 @@ class Engine:
         if recipient_phone in self.phone_to_gift:
             return False, "phone_already_gifted"
         gid = f"g{len(self.gifts) + 1}"
-        self.gifts[gid] = Gift(gid, sender_id, recipient_phone, ts, ts + timedelta(days=r.gift_expiry_days))
+        self.gifts[gid] = Gift(gid, sender_id, recipient_phone, ts, ts + timedelta(days=r.gift_expiry_days), step_up=self.step_up)
         self.phone_to_gift[recipient_phone] = gid
         self.sent_log.setdefault(sender_id, []).append(ts)
         self.c["sent"] += 1
@@ -122,12 +129,14 @@ class Engine:
             g.state, g.reject_reason = GiftState.REJECTED, reason
             self.c["rejected"] += 1
             self.reject_reasons[reason] = self.reject_reasons.get(reason, 0) + 1
+            if reason.startswith("self_gift") or reason.endswith("_reused") or reason == "device_velocity":
+                self.suspended.add(g.sender_id)          # one fraud-pattern rejection suspends the sender
             self._check_kill_switch()
             return False, reason
         new_user.existing = False
         self.register_user(new_user)
         self.risk.commit_claim(new_user.ident, ts.date().isoformat())
-        g.state, g.recipient_id = GiftState.CLAIMED, new_user.user_id
+        g.state, g.recipient_id, g.claimed_at = GiftState.CLAIMED, new_user.user_id, ts
         self.recipient_gift[new_user.user_id] = gid = g.gift_id
         self.c["claimed"] += 1
         return True, gid
@@ -190,6 +199,7 @@ class Engine:
             elif key not in self.reversed:
                 still.append((unlock_at, key, uid))
         self.lots = still
+        self._check_cost_per_saver(ts)
 
     def clawback(self, gift_id: str, ts: datetime) -> dict:
         """Reverse every still-locked reward of a gift (e.g. fraud found after payout)."""
@@ -213,7 +223,7 @@ class Engine:
         d7 = self.c["day7"]
         return {**self.c, "spent_inr": round(spent, 2), "wallet_left_inr": round(self.ledger.balance(WALLET).inr, 2),
                 "cost_per_day7_saver_inr": round(spent / d7, 2) if d7 else None,
-                "paused": self.paused, "reject_reasons": dict(self.reject_reasons)}
+                "paused": self.paused, "step_up": self.step_up, "suspended_senders": len(self.suspended), "reject_reasons": dict(self.reject_reasons)}
 
     # ------------------------------------------------------------------ internals
     def _gift_of(self, user_id: str) -> Gift | None:
@@ -221,7 +231,7 @@ class Engine:
         return self.gifts[gid] if gid else None
 
     def _pay_or_hold(self, g: Gift, uid: str, milestone: str, inr: float, ts: datetime) -> None:
-        gate = self.cfg.risk.pan_gate
+        gate = "all_rewards" if g.step_up else self.cfg.risk.pan_gate
         is_last = milestone == f"tranche{max(self.cfg.rewards.recipient_tranche_debits)}"
         needs_pan = gate == "all_rewards" or (gate == "final_tranche" and is_last)
         if needs_pan and not self.users[g.recipient_id].pan_verified:
@@ -239,17 +249,28 @@ class Engine:
             return
         if posted:
             g.paid_keys.append(key)
+            g.paid_inr += inr
             self.lots.append((ts + timedelta(days=self.cfg.rewards.reward_lock_days), key, uid))
         self._check_kill_switch()
 
     def _check_kill_switch(self) -> None:
+        """Budget cap pauses sends. A high flag rate does NOT pause (that would let a cheap attack freeze the program
+        for everyone); it steps up: new gifts hold every reward until the recipient verifies PAN."""
+        b = self.cfg.budget
+        if not self.paused and self.spent_inr() >= b.pause_at_spend_fraction * b.wallet_inr:
+            self.paused = "budget_80pct"
+        if not self.step_up and self.c["claim_attempts"] >= b.min_claims_for_flag_check and \
+                self.c["rejected"] / self.c["claim_attempts"] > b.max_flag_rate:
+            self.step_up = True
+
+    def _check_cost_per_saver(self, ts: datetime) -> None:
+        """Cost per day-7 saver on a MATURED cohort (claimed >= 14 days ago). Early in a campaign rewards are
+        front-loaded and day-7 savers have not arrived yet, so a cumulative ratio would trip falsely."""
         if self.paused:
             return
-        b, spent = self.cfg.budget, self.spent_inr()
-        if spent >= b.pause_at_spend_fraction * b.wallet_inr:
-            self.paused = "budget_80pct"
-        elif self.c["day7"] >= b.min_savers_for_cpa_check and spent / self.c["day7"] > b.max_cost_per_day7_saver_inr:
+        b, r = self.cfg.budget, self.cfg.rewards
+        cutoff = ts - timedelta(days=14)
+        matured = [g for g in self.gifts.values() if g.claimed_at is not None and g.claimed_at <= cutoff]
+        savers = sum(1 for g in matured if g.debits >= r.sender_debit_milestone)
+        if savers >= b.min_savers_for_cpa_check and sum(g.paid_inr for g in matured) / savers > b.max_cost_per_day7_saver_inr:
             self.paused = "cost_per_saver"
-        elif self.c["claim_attempts"] >= b.min_claims_for_flag_check and \
-                self.c["rejected"] / self.c["claim_attempts"] > b.max_flag_rate:
-            self.paused = "flag_rate"

@@ -62,6 +62,12 @@ class Ledger:
         q = "SELECT DISTINCT src FROM entries WHERE src LIKE ? UNION SELECT DISTINCT dst FROM entries WHERE dst LIKE ?"
         return [r[0] for r in self.db.execute(q, (prefix + "%", prefix + "%"))]
 
+    def total_mg(self, src: str = WALLET, dst_prefix: str = "user:") -> float:
+        """Net milligrams moved from `src` into accounts under `dst_prefix` (reversals net out)."""
+        out = self.db.execute("SELECT COALESCE(SUM(mg),0) FROM entries WHERE src=? AND dst LIKE ?", (src, dst_prefix + "%")).fetchone()[0]
+        back = self.db.execute("SELECT COALESCE(SUM(mg),0) FROM entries WHERE dst=? AND src LIKE ?", (src, dst_prefix + "%")).fetchone()[0]
+        return float(out - back)
+
     def total_moved(self, src: str, dst_prefix: str = "") -> float:
         return float(self.db.execute(
             "SELECT COALESCE(SUM(inr),0) FROM entries WHERE src=? AND dst LIKE ?", (src, dst_prefix + "%")).fetchone()[0])

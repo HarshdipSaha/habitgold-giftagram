@@ -61,3 +61,17 @@ def test_pan_gate_all_rewards_cuts_full_identity_payout():
     base = go(attack=Attack("full_identity", farmers=20))["attack"]["reward_paid_inr"]
     cut = go(cfg=gated, attack=Attack("full_identity", farmers=20))["attack"]["reward_paid_inr"]
     assert cut < base
+
+
+def test_pan_gate_all_rewards_costs_honest_savers():
+    gated = replace(DEFAULT, risk=RiskPolicy(pan_gate="all_rewards"))
+    plain = sum(go(seed=i)["honest"]["day7_savers"] for i in range(5))
+    friction = sum(go(cfg=gated, seed=i)["honest"]["day7_savers"] for i in range(5))
+    assert friction < plain
+
+
+def test_milligrams_disbursed_tracks_rupees_over_price():
+    r = go()
+    px = P.loc["2026-06-01":"2026-12-10"]
+    lo, hi = r["stats"]["spent_inr"] / px.max() * 1000, r["stats"]["spent_inr"] / px.min() * 1000
+    assert lo <= r["mg_disbursed"] <= hi

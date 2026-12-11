@@ -124,19 +124,30 @@ def test_budget_kill_switch_at_80_percent():
     assert e.send_gift("s1", "p99", T0 + timedelta(days=100)) == (False, "paused:budget_80pct")
 
 
-def test_flag_rate_kill_switch():
+def test_flag_rate_steps_up_instead_of_pausing_and_suspends_the_senders():
     cfg = replace(DEFAULT, budget=BudgetPolicy(min_claims_for_flag_check=4, max_flag_rate=0.10))
     e = Engine(lambda ts: PX, T0, cfg)
-    for i in range(5):
+    for i in range(6):
         e.register_user(User(f"s{i}", Identity(f"ps{i}", f"ds{i}", f"bs{i}"), T0, lifetime_buy_inr=1000))
-    for i in range(5):
-        ok, gid = e.send_gift(f"s{i}", f"p{i}", T0)
-        if not ok:
-            assert gid == "paused:flag_rate"                      # the 5th send is refused once flagged
-            break
-        e.claim(gid, User(f"r{i}", Identity(f"p{i}", f"ds{i}", f"b{i}"), T0), T0 + timedelta(days=1))   # all self-gifts
-    assert e.paused == "flag_rate"
-    assert e.stats()["rejected"] == 4
+    for i in range(4):
+        _, gid = e.send_gift(f"s{i}", f"p{i}", T0)
+        e.claim(gid, User(f"r{i}", Identity(f"p{i}", f"ds{i}", f"b{i}"), T0), T0 + timedelta(days=1))   # self-gifts
+    assert e.step_up and e.paused is None                       # program keeps running for honest users
+    assert e.stats()["suspended_senders"] == 4
+    assert e.send_gift("s0", "p50", T0 + timedelta(days=2)) == (False, "sender_suspended")
+    ok, gid = e.send_gift("s5", "p60", T0 + timedelta(days=2))
+    assert ok and e.gifts[gid].step_up                          # new gifts hold rewards for PAN
+
+
+def test_cost_per_saver_trigger_waits_for_a_matured_cohort():
+    cfg = replace(DEFAULT, budget=BudgetPolicy(min_savers_for_cpa_check=1, max_cost_per_day7_saver_inr=100, wallet_inr=10_000))
+    e = mk(cfg)
+    _, gid = e.send_gift("s1", "p1", T0)
+    run_to_completion(e, gid, "r1")                              # claimed day 1, completed by day 11
+    e.tick(T0 + timedelta(days=11))
+    assert e.paused is None                                      # claimed only 10 days ago: cohort not mature yet
+    e.tick(T0 + timedelta(days=16))                              # claimed 15 days ago: Rs 130 per saver > Rs 100
+    assert e.paused == "cost_per_saver"
 
 
 def test_pan_gate_final_tranche_holds_only_the_last_20_rupees():

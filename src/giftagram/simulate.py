@@ -39,6 +39,7 @@ class SimParams:
     horizon_days: int = 120
     campaign_days: int = 14
     honest_pan_rate: float = 0.5       # ASSUMPTION: honest recipients who verify PAN within 5 days when the gate asks
+    pan_abandon: float = 0.5           # ASSUMPTION: with pan_gate='all_rewards', share of non-verifiers who abandon before buying
     continue_to_9_given_7: float = 0.85
 
 
@@ -59,6 +60,7 @@ def run(scn: FunnelScenario, cfg: Config = DEFAULT, prices: pd.Series | None = N
     honest = dict(gross=0.0, retained30=0, recipients=0)
     fake = dict(accounts=0, with_pan=0, gross=0.0)
     paused_day = None
+    step_up_day = None
     counter = {"phone": 0}
 
     def new_phone(prefix):
@@ -123,9 +125,12 @@ def run(scn: FunnelScenario, cfg: Config = DEFAULT, prices: pd.Series | None = N
                     events[day + 2].append(("pan", uid))
             else:
                 honest["recipients"] += 1
-                if rng.random() < scn.p_first_buy_given_claim:
+                gate = "all_rewards" if e.gifts[gid].step_up else cfg.risk.pan_gate
+                will_pan = gate != "none" and rng.random() < sp.honest_pan_rate
+                abandons = gate == "all_rewards" and not will_pan and rng.random() < sp.pan_abandon
+                if not abandons and rng.random() < scn.p_first_buy_given_claim:
                     events[day].append(("hbuy", uid, day))
-                if cfg.risk.pan_gate != "none" and rng.random() < sp.honest_pan_rate:
+                if will_pan:
                     events[day + int(rng.integers(1, 6))].append(("pan", uid))
         elif kind == "fbuy":
             e.record_buy(ev[1], r.min_first_buy_inr, ts)
@@ -165,6 +170,8 @@ def run(scn: FunnelScenario, cfg: Config = DEFAULT, prices: pd.Series | None = N
             i += 1
         if paused_day is None and e.paused:
             paused_day = day
+        if step_up_day is None and e.step_up:
+            step_up_day = day
 
     s = e.stats()
     fraud_paid = sum(
@@ -175,12 +182,13 @@ def run(scn: FunnelScenario, cfg: Config = DEFAULT, prices: pd.Series | None = N
     honest_day7 = max(s["day7"] - sum(1 for g in fraud_gifts if e.gifts[g].debits >= r.sender_debit_milestone), 0)
     ec = cfg.economics
     out = {
-        "scenario": scn.name, "seed": sp.seed, "stats": s, "paused_day": paused_day,
+        "scenario": scn.name, "seed": sp.seed, "stats": s, "paused_day": paused_day, "step_up_day": step_up_day,
         "honest": {"spend_inr": round(honest_spend, 2), "day7_savers": honest_day7, "retained_day30": honest["retained30"],
                    "gross_purchases_inr": round(honest["gross"], 2),
                    "margin_inr": round(ec.net_take_rate * honest["gross"], 2),
                    "cost_per_day7_saver_inr": round(honest_spend / honest_day7, 2) if honest_day7 else None},
         "trial_balance": e.ledger.trial_balance(),
+        "mg_disbursed": round(e.ledger.total_mg(), 3),
     }
     if attack:
         loss = fake["gross"] * (ec.gst + ec.spread_base)
