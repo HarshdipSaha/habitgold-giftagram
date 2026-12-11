@@ -39,7 +39,9 @@ So this is an early-stage startup: tens of thousands of installs at most. Anythi
 - **Reward amount is not published anywhere I could reach.** A Play review (7 Sep 2026, 2 found helpful): *"refer and earn very low increase it 50-100"*. That suggests the reward is under ₹50.
 - **To do by hand before submitting:** open the app, screenshot the referral screen, note the reward, trigger and cap. The brief explicitly asks applicants to explore the app, and I could not run the Android app.
 
-## Voice of customer (Play reviews, about 55 visible)
+## Voice of customer (Play reviews)
+
+> **Measured later in `src/giftagram/reviews.py` on 57 reviews:** ease of use 46%, support 9%, coin delivery 5%, fraud 4% (2 reviews), referral 2% (1 review). 26% of reviews were posted on one day (27 June 2026) and 42% are 5 words or fewer, so the star rating is weak evidence. The table below was written before that measurement; weights in it are not frequencies.
 
 | Theme | Evidence | Design implication |
 |---|---|---|

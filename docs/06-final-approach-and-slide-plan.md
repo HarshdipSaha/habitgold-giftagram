@@ -18,7 +18,7 @@ Output of research (`01`–`04`) and the LLM council (`05`). This is what goes i
 
 | Finding | Source |
 |---|---|
-| Biggest barrier in reviews is "is this a scam?"; unregulated sector; SEBI warning | Play reviews, SEBI Nov 2025 |
+| Trust is the category's risk: SEBI says digital gold is unregulated. In the 57 public reviews only 2 mention fraud (4 got an apology), but reviewers are existing users, so non-adopters' doubts are invisible. Treat trust as a hypothesis to test, not a measured bottleneck | SEBI Nov 2025; `outputs/review_themes.json` |
 | A friend's vouch plus gold already in the account answers the doubt before any ask | First-principles reframing: referral is trust transfer |
 | Recipient-benefiting rewards convert better and avoid social cost; in-kind beats small cash for unknown brands | Gershon et al. 2020; Jin & Huang 2014 |
 | Occasion buying is real: "Last minute Dhanteras gold to make my parents happy" | Play review, Nov 2026 |
@@ -116,7 +116,7 @@ Dhanteras 2026 has passed; plan Dhanteras 2027 as the flagship.
 ### Slide 1: Problem and key insights
 - Title: "People trust a friend, not an unregulated app"
 - Three insights, each with its source in small text:
-  1. Trust is the bottleneck: Play reviews mention "fraud" and unpaid sells; SEBI says digital gold is unregulated.
+  1. Trust is the category's risk (SEBI: unregulated). Honest caveat: only 2 of 57 reviews mention fraud, and reviewers are existing users. The most-praised thing is ease of use (46%), so the referral flow must stay as simple.
   2. Today's referral is the standard flat reward. Reviewer: "refer and earn very low, increase it 50-100." (Replace with what you see in the app.)
   3. Occasions already drive gold buying: "Last minute Dhanteras gold to make my parents happy."
 - One line on what you did: explored the app (add your observations), read T&Cs, 55 reviews, 5 studies.

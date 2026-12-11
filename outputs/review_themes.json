@@ -1,0 +1,88 @@
+{
+ "data_quality": {
+  "n_reviews": 57,
+  "short_reviews_le_5_words": 24,
+  "share_short": 0.421,
+  "top_day": "2026-06-27",
+  "top_day_count": 15,
+  "share_on_top_day": 0.263,
+  "date_min": "2026-06-27",
+  "date_max": "2026-12-10"
+ },
+ "themes": {
+  "ease_of_use": {
+   "count": 26,
+   "share": 0.456,
+   "examples": [
+    "Everything feels well organized and easy to navigate. A good option for people who want to start building a gold saving habit.",
+    "Great app for starting a gold savings journey. The interface is clean and easy to understand."
+   ]
+  },
+  "support": {
+   "count": 5,
+   "share": 0.088,
+   "examples": [
+    "I recently ordered a gold coin using my daily gold savings on Habit Gold, and honestly, the experience was really smooth! The",
+    "My experience with HabitGold has been great! The app is smooth, easy to use, and makes saving gold every day really simple."
+   ]
+  },
+  "coin_delivery": {
+   "count": 3,
+   "share": 0.053,
+   "examples": [
+    "I recently ordered a gold coin using my daily gold savings on Habit Gold, and honestly, the experience was really smooth! The",
+    "My experience with HabitGold has been great! The app is smooth, easy to use, and makes saving gold every day really simple."
+   ]
+  },
+  "price": {
+   "count": 3,
+   "share": 0.053,
+   "examples": [
+    "It's UI is very intuitive. Gold prices are always lower than all other apps.",
+    "I recently ordered a gold coin using my daily gold savings on Habit Gold, and honestly, the experience was really smooth! The"
+   ]
+  },
+  "occasion_gifting": {
+   "count": 1,
+   "share": 0.018,
+   "examples": [
+    "Last Minute Dhanteras gold to make my parents happy 😅🤭"
+   ]
+  },
+  "referral": {
+   "count": 1,
+   "share": 0.018,
+   "examples": [
+    "refer and earn very low increase it 50-100"
+   ]
+  },
+  "trust_fear": {
+   "count": 2,
+   "share": 0.035,
+   "examples": [
+    "fraud aap, i mistake click 100 rs saving but no option is cancel ❌ paisa lootne ka aap hain please please guys",
+    "fraud app hai sell karne ke baad v paisa nahi aya"
+   ]
+  },
+  "tech_security": {
+   "count": 2,
+   "share": 0.035,
+   "examples": [
+    "wow, seems the backend team is on leave or lame architecture, logged in without any OTP, and on multiple retires it shows",
+    "fire your dev team or get a Claude subscription bruh"
+   ]
+  },
+  "missing_payment_method": {
+   "count": 1,
+   "share": 0.018,
+   "examples": [
+    "Amazon pay wallet not available."
+   ]
+  }
+ },
+ "hinglish_count": 3,
+ "complaints": {
+  "count": 4,
+  "with_developer_apology": 4
+ }
+}
