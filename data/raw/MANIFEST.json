@@ -1,0 +1,20 @@
+{
+ "fetched_at_utc": "2026-12-11T17:36:01+00:00",
+ "files": {
+  "gold_price_history_365d.json": {
+   "source": "https://api.habitgold.com/v1/public/gold/price/history?days=365",
+   "rows": 365,
+   "sha256": "b7e03b48dea262ebdafb53c609d662a6ac1fa915aafbbcdc6acd120b13150bb1"
+  },
+  "play_reviews.json": {
+   "source": "https://play.google.com/store/apps/details?id=com.habit.gold&hl=en_IN&gl=IN",
+   "rows": 57,
+   "listing": {
+    "rating": 4.4,
+    "n_reviews": 89,
+    "downloads": "10K+"
+   },
+   "sha256": "491349e5c64509548609b00ab4a26c1134b9801f342d82ba6b78b15f76be651c"
+  }
+ }
+}
