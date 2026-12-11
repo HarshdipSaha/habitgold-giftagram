@@ -48,7 +48,7 @@ class Gift:
     recipient_id: str | None = None
     debits: int = 0
     reject_reason: str | None = None
-    held_final: bool = False
+    held: list[tuple[str, str, float]] = field(default_factory=list)   # (user_id, milestone, inr) awaiting PAN
     paid_keys: list[str] = field(default_factory=list)
 
 
@@ -140,7 +140,7 @@ class Engine:
         if g and g.state == GiftState.CLAIMED and inr >= self.cfg.rewards.min_first_buy_inr:
             g.state = GiftState.FIRST_BUY
             self.c["first_buy"] += 1
-            self._pay(g, user_id, "first_buy", self.cfg.rewards.recipient_first_buy_inr, ts)
+            self._pay_or_hold(g, user_id, "first_buy", self.cfg.rewards.recipient_first_buy_inr, ts)
 
     def record_autosave_debit(self, user_id: str, inr: float, ts: datetime) -> None:
         """A successful daily autosave debit. Debits before the first buy, or below the minimum, do not count."""
@@ -153,29 +153,26 @@ class Engine:
         g.debits += 1
         last = max(r.recipient_tranche_debits)
         if g.debits in r.recipient_tranche_debits:
-            if g.debits == last and self.cfg.risk.require_pan_for_final_tranche and not u.pan_verified:
-                g.held_final = True
-            else:
-                self._pay(g, user_id, f"tranche{g.debits}", r.recipient_tranche_inr, ts)
+            self._pay_or_hold(g, user_id, f"tranche{g.debits}", r.recipient_tranche_inr, ts)
         if g.debits == r.sender_debit_milestone and g.state == GiftState.FIRST_BUY:
             g.state = GiftState.DAY7_SAVER
             self.c["day7"] += 1
-            self._pay(g, g.sender_id, "sender", r.sender_inr, ts)
-        if g.debits >= last and not g.held_final and g.state == GiftState.DAY7_SAVER:
-            g.state = GiftState.COMPLETED
-            self.c["completed"] += 1
+            self._pay_or_hold(g, g.sender_id, "sender", r.sender_inr, ts)
+        self._maybe_complete(g)
 
     def verify_pan(self, user_id: str, ts: datetime) -> None:
-        u = self.users[user_id]
-        u.pan_verified = True
+        self.users[user_id].pan_verified = True
         g = self._gift_of(user_id)
-        if g and g.held_final:
-            g.held_final = False
-            self._pay(g, user_id, f"tranche{max(self.cfg.rewards.recipient_tranche_debits)}",
-                      self.cfg.rewards.recipient_tranche_inr, ts)
-            if g.state == GiftState.DAY7_SAVER and g.debits >= max(self.cfg.rewards.recipient_tranche_debits):
-                g.state = GiftState.COMPLETED
-                self.c["completed"] += 1
+        if g and g.held:
+            held, g.held = g.held, []
+            for uid, milestone, inr in held:
+                self._pay(g, uid, milestone, inr, ts)
+            self._maybe_complete(g)
+
+    def _maybe_complete(self, g: Gift) -> None:
+        if g.state == GiftState.DAY7_SAVER and g.debits >= max(self.cfg.rewards.recipient_tranche_debits) and not g.held:
+            g.state = GiftState.COMPLETED
+            self.c["completed"] += 1
 
     # ------------------------------------------------------------------ housekeeping
     def tick(self, ts: datetime) -> None:
@@ -222,6 +219,15 @@ class Engine:
     def _gift_of(self, user_id: str) -> Gift | None:
         gid = self.recipient_gift.get(user_id)
         return self.gifts[gid] if gid else None
+
+    def _pay_or_hold(self, g: Gift, uid: str, milestone: str, inr: float, ts: datetime) -> None:
+        gate = self.cfg.risk.pan_gate
+        is_last = milestone == f"tranche{max(self.cfg.rewards.recipient_tranche_debits)}"
+        needs_pan = gate == "all_rewards" or (gate == "final_tranche" and is_last)
+        if needs_pan and not self.users[g.recipient_id].pan_verified:
+            g.held.append((uid, milestone, inr))
+            return
+        self._pay(g, uid, milestone, inr, ts)
 
     def _pay(self, g: Gift, uid: str, milestone: str, inr: float, ts: datetime) -> None:
         role = "s" if uid == g.sender_id else "r"

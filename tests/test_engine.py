@@ -139,15 +139,26 @@ def test_flag_rate_kill_switch():
     assert e.stats()["rejected"] == 4
 
 
-def test_pan_gate_holds_final_tranche():
-    cfg = replace(DEFAULT, risk=RiskPolicy(require_pan_for_final_tranche=True))
+def test_pan_gate_final_tranche_holds_only_the_last_20_rupees():
+    cfg = replace(DEFAULT, risk=RiskPolicy(pan_gate="final_tranche"))
     e = mk(cfg)
     _, gid = e.send_gift("s1", "p1", T0)
     run_to_completion(e, gid, "r1")
-    assert e.gifts[gid].held_final and e.gifts[gid].state == GiftState.DAY7_SAVER
+    assert e.gifts[gid].held and e.gifts[gid].state == GiftState.DAY7_SAVER
     assert e.spent_inr() == 110                                       # 130 - 20 held
     e.verify_pan("r1", T0 + timedelta(days=12))
     assert e.spent_inr() == 130 and e.gifts[gid].state == GiftState.COMPLETED
+
+
+def test_pan_gate_all_rewards_pays_nothing_until_verified():
+    cfg = replace(DEFAULT, risk=RiskPolicy(pan_gate="all_rewards"))
+    e = mk(cfg)
+    _, gid = e.send_gift("s1", "p1", T0)
+    run_to_completion(e, gid, "r1")
+    assert e.spent_inr() == 0 and len(e.gifts[gid].held) == 5       # first buy, 3 tranches, sender
+    e.verify_pan("r1", T0 + timedelta(days=12))
+    assert e.spent_inr() == 130 and e.gifts[gid].state == GiftState.COMPLETED
+    assert e.ledger.balance("user:s1:locked").inr == 30
 
 
 def test_rewards_unlock_after_lock_period_and_clawback_only_works_while_locked():

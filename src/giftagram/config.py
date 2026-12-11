@@ -38,7 +38,8 @@ class RiskPolicy:
     one_reward_per_phone: bool = True
     one_reward_per_device: bool = True
     one_reward_per_bank_account: bool = True   # UPI VPAs are grouped by the bank account behind them
-    require_pan_for_final_tranche: bool = False  # toggled in simulation experiments (adds friction)
+    pan_gate: str = "none"                     # 'none' | 'final_tranche' | 'all_rewards': hold rewards until the recipient
+                                               # verifies PAN (adds honest-user friction; measured in simulation)
     max_gifts_per_device_per_day: int = 5
 
 
