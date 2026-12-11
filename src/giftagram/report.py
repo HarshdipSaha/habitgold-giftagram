@@ -32,7 +32,7 @@ def fig_price(prices, pa):
     ax.plot(prices.index, prices.values, color=GOLD, lw=1.8)
     ax.axhline(prices.iloc[-1], color=GREY, ls=":", lw=1)
     s = pa["price_stats"]
-    ax.set_title(f"HabitGold gold price, Rs/g (real series): peak {s['max']:,.0f}, max drawdown {s['max_drawdown_pct']:.0f}%")
+    ax.set_title(f"HabitGold gold price, Rs/g: peak {s['max']:,.0f}, max drawdown {s['max_drawdown_pct']:.0f}%")
     ax.set_ylabel("Rs per gram")
     _save(fig, "price_series.png")
 
@@ -45,10 +45,11 @@ def fig_underwater(pa):
         v = [pa["sip_underwater"][k]["by_horizon_days"][x]["share_in_loss"] * 100 for x in h]
         ax.bar(np.arange(4) + (i - 1) * w, v, w, color=c, label=f"spread {pa['sip_underwater'][k]['spread']*100:.1f}%")
     ax.set_xticks(range(4), [f"{x} days" for x in h])
-    ax.set_ylim(0, 105)
+    ax.set_ylim(0, 125)
+    ax.set_yticks([0, 25, 50, 75, 100])
     ax.set_ylabel("% of start dates in loss")
     ax.set_title("Daily-SIP saver below amount paid, after 3% GST + spread")
-    ax.legend(frameon=False, ncol=3, loc="lower right", fontsize=8)
+    ax.legend(frameon=False, ncol=3, loc="upper center", fontsize=8)
     _save(fig, "sip_underwater.png")
 
 
