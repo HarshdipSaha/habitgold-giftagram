@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "outputs"
 FIG = OUT / "figures"
 GOLD, INK, GREY, RED, GREEN = "#B8860B", "#1f2933", "#9aa5b1", "#c0392b", "#2e7d32"
-plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False, "axes.titlesize": 11,
+plt.rcParams.update({"font.size": 12, "axes.spines.top": False, "axes.spines.right": False, "axes.titlesize": 12,
                      "axes.titleweight": "bold", "figure.dpi": 140})
 
 
@@ -32,7 +32,7 @@ def fig_price(prices, pa):
     ax.plot(prices.index, prices.values, color=GOLD, lw=1.8)
     ax.axhline(prices.iloc[-1], color=GREY, ls=":", lw=1)
     s = pa["price_stats"]
-    ax.set_title(f"HabitGold gold price, Rs/g: peak {s['max']:,.0f}, max drawdown {s['max_drawdown_pct']:.0f}%")
+    ax.set_title(f"Gold price, Rs/g: peak {s['max']:,.0f}, drawdown {s['max_drawdown_pct']:.0f}%")
     ax.set_ylabel("Rs per gram")
     _save(fig, "price_series.png")
 
@@ -48,7 +48,7 @@ def fig_underwater(pa):
     ax.set_ylim(0, 125)
     ax.set_yticks([0, 25, 50, 75, 100])
     ax.set_ylabel("% of start dates in loss")
-    ax.set_title("Daily-SIP saver below amount paid, after 3% GST + spread")
+    ax.set_title("Daily-SIP saver in loss (after GST + spread)")
     ax.legend(frameon=False, ncol=3, loc="upper center", fontsize=8)
     _save(fig, "sip_underwater.png")
 
@@ -84,14 +84,14 @@ def fig_cost(ex):
     ax.set_xticks(range(3), ["low", "base", "high"])
     ax.set_xlim(-0.5, 2.5)
     ax.set_ylim(100, 190)
-    ax.set_ylabel("Rs per day-7 saver (median, p5-p95)")
-    ax.set_title("Cost per day-7 saver vs margin: payback is thin")
+    ax.set_ylabel("Rs per day-7 saver")
+    ax.set_title("Cost per day-7 saver vs margin")
     _save(fig, "cost_per_saver.png")
 
 
 def fig_attacks(ex):
     kinds = ["naive", "device_farm", "full_identity"]
-    defs = [("standard_referral_no_identity_checks", GREY, "no reuse checks (self-gift check only)"),
+    defs = [("standard_referral_no_identity_checks", GREY, "no reuse checks"),
             ("design_rules_only", GOLD, "design rules"),
             ("design_plus_pan_final_tranche", "#6b7b8c", "+ PAN on last Rs 20"),
             ("design_plus_pan_all_rewards", GREEN, "+ PAN on all rewards")]
@@ -101,11 +101,11 @@ def fig_attacks(ex):
         v = [ex["e2_attacks"][k][key]["fraud_reward_paid_inr"] for k in kinds]
         ax.bar(np.arange(3) + (i - 1.5) * w, v, w, color=c, label=lab)
     ax.set_xticks(range(3), ["naive farm", "device farm", "full-identity farm"])
-    ax.set_ylabel("Rs of rewards paid to 60 fake gifts")
-    ax.set_title("What farmers extract under each defence (20 farmers x 3 gifts)")
+    ax.set_ylabel("Rs paid out")
+    ax.set_title("Rewards paid to 60 fake gifts, by defence")
     ax.set_ylim(0, 9000)
-    ax.text(0, 250, "0 (blocked by\nself-gift rules)", ha="center", fontsize=8, color=INK)
-    ax.legend(frameon=False, fontsize=7.5, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2)
+    ax.text(0, 250, "0 (blocked by\nself-gift rules)", ha="center", fontsize=10, color=INK)
+    ax.legend(frameon=False, fontsize=10, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2)
     _save(fig, "attacks.png")
 
 

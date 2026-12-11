@@ -33,11 +33,12 @@ HabitGold CAC, viral coefficient or ROI.
 | `ledger.py` | Append-only double-entry SQLite ledger, idempotency keys, reversals |
 | `risk.py`, `engine.py` | Eligibility/fraud rules; gift state machine, payouts, kill-switch, clawback |
 | `simulate.py`, `experiments.py` | Monte Carlo that drives the real engine; five experiments |
-| `report.py`, `deck.py` | Figures, `outputs/RESULTS.md`, and the 3-slide PDF |
+| `report.py`, `mockups.py` | Figures, concept mockups, `outputs/RESULTS.md` |
+| `deck/build.js` | Builds the editable 3-slide PPTX (pptxgenjs) from the JSON outputs; PDF exported from it |
 
 Reproduce: `pip install -e ".[dev]"`, `pytest`, then `python scripts/fetch_data.py` (needs Playwright + Chromium),
 `python -m giftagram.reviews`, `python -m giftagram.analysis`, `python -m giftagram.experiments`,
-`python -m giftagram.report`, `python -m giftagram.deck`.
+`python -m giftagram.report`, `python -m giftagram.mockups`, then `cd deck && npm install && NODE_PATH=$PWD/node_modules node build.js` (needs the pptx skill's `apply_theme.js`; export the PDF from PowerPoint).
 
 ## Design defects the simulation found (and the fixes)
 

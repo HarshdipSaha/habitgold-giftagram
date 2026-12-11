@@ -7,3 +7,4 @@ __pycache__/
 *.db
 .DS_Store
 outputs/figures/_slide*.png
+deck/node_modules/
