@@ -1,0 +1,16 @@
+[project]
+name = "giftagram"
+version = "0.1.0"
+description = "Gift-a-Gram: a behaviour-gated, fraud-aware referral engine for a digital-gold savings app, evaluated end to end on public data."
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "matplotlib", "playwright"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
