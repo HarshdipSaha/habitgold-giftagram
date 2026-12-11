@@ -1,0 +1,347 @@
+{
+ "e1_funnel": {
+  "low": {
+   "runs": 50,
+   "sent": 131.0,
+   "claimed": 34.0,
+   "first_buy": 16.0,
+   "day7": 11.0,
+   "spend_inr_median": 1650.0,
+   "cost_per_day7_saver_p5": 135.81,
+   "cost_per_day7_saver_median": 150.0,
+   "cost_per_day7_saver_p95": 177.57,
+   "retained_day30_median": 2.0,
+   "margin_120d_inr_median": 677.0,
+   "net_120d_inr_median": -870.0,
+   "share_runs_budget_paused": 0.0,
+   "per_100_gifts_sent": {
+    "claimed": 26.0,
+    "first_buy": 12.2,
+    "day7_savers": 8.4
+   }
+  },
+  "base": {
+   "runs": 50,
+   "sent": 269.5,
+   "claimed": 111.5,
+   "first_buy": 65.0,
+   "day7": 46.0,
+   "spend_inr_median": 7070.0,
+   "cost_per_day7_saver_p5": 141.99,
+   "cost_per_day7_saver_median": 151.99,
+   "cost_per_day7_saver_p95": 165.4,
+   "retained_day30_median": 16.0,
+   "margin_120d_inr_median": 4365.0,
+   "net_120d_inr_median": -2421.0,
+   "share_runs_budget_paused": 0.0,
+   "per_100_gifts_sent": {
+    "claimed": 41.4,
+    "first_buy": 24.1,
+    "day7_savers": 17.1
+   }
+  },
+  "high": {
+   "runs": 50,
+   "sent": 523.0,
+   "claimed": 282.5,
+   "first_buy": 195.5,
+   "day7": 147.5,
+   "spend_inr_median": 21535.0,
+   "cost_per_day7_saver_p5": 140.8,
+   "cost_per_day7_saver_median": 145.24,
+   "cost_per_day7_saver_p95": 150.33,
+   "retained_day30_median": 65.0,
+   "margin_120d_inr_median": 16405.0,
+   "net_120d_inr_median": -4985.0,
+   "share_runs_budget_paused": 0.84,
+   "per_100_gifts_sent": {
+    "claimed": 54.0,
+    "first_buy": 37.4,
+    "day7_savers": 28.2
+   }
+  }
+ },
+ "e2_attacks": {
+  "naive": {
+   "standard_referral_no_identity_checks": {
+    "fake_accounts_attempted": 60.0,
+    "fraud_reward_paid_inr": 0.0,
+    "attacker_net_inr": -9700.0,
+    "claims_rejected": 26.0,
+    "honest_day7_savers": 38.5,
+    "honest_cost_per_day7_saver": 118.25,
+    "share_runs_paused": 0.0,
+    "median_paused_day": null
+   },
+   "design_rules_only": {
+    "fake_accounts_attempted": 60.0,
+    "fraud_reward_paid_inr": 0.0,
+    "attacker_net_inr": -9700.0,
+    "claims_rejected": 26.0,
+    "honest_day7_savers": 38.5,
+    "honest_cost_per_day7_saver": 118.25,
+    "share_runs_paused": 0.0,
+    "median_paused_day": null
+   },
+   "design_plus_pan_final_tranche": {
+    "fake_accounts_attempted": 60.0,
+    "fraud_reward_paid_inr": 0.0,
+    "attacker_net_inr": -9700.0,
+    "claims_rejected": 26.0,
+    "honest_day7_savers": 38.0,
+    "honest_cost_per_day7_saver": 117.55,
+    "share_runs_paused": 0.0,
+    "median_paused_day": null
+   },
+   "design_plus_pan_all_rewards": {
+    "fake_accounts_attempted": 60.0,
+    "fraud_reward_paid_inr": 0.0,
+    "attacker_net_inr": -9700.0,
+    "claims_rejected": 26.0,
+    "honest_day7_savers": 34.5,
+    "honest_cost_per_day7_saver": 100.23,
+    "share_runs_paused": 0.0,
+    "median_paused_day": null
+   }
+  },
+  "device_farm": {
+   "standard_referral_no_identity_checks": {
+    "fake_accounts_attempted": 60.0,
+    "fraud_reward_paid_inr": 7800.0,
+    "attacker_net_inr": -3832.0,
+    "claims_rejected": 0.0,
+    "honest_day7_savers": 47.0,
+    "honest_cost_per_day7_saver": 149.91,
+    "share_runs_paused": 0.0,
+    "median_paused_day": null
+   },
+   "design_rules_only": {
+    "fake_accounts_attempted": 60.0,
+    "fraud_reward_paid_inr": 2210.0,
+    "attacker_net_inr": -8134.0,
+    "claims_rejected": 26.0,
+    "honest_day7_savers": 39.0,
+    "honest_cost_per_day7_saver": 121.03,
+    "share_runs_paused": 0.0,
+    "median_paused_day": null
+   },
+   "design_plus_pan_final_tranche": {
+    "fake_accounts_attempted": 60.0,
+    "fraud_reward_paid_inr": 1950.0,
+    "attacker_net_inr": -9564.0,
+    "claims_rejected": 26.0,
+    "honest_day7_savers": 39.0,
+    "honest_cost_per_day7_saver": 119.38,
+    "share_runs_paused": 0.0,
+    "median_paused_day": null
+   },
+   "design_plus_pan_all_rewards": {
+    "fake_accounts_attempted": 60.0,
+    "fraud_reward_paid_inr": 520.0,
+    "attacker_net_inr": -11024.0,
+    "claims_rejected": 26.0,
+    "honest_day7_savers": 33.5,
+    "honest_cost_per_day7_saver": 99.76,
+    "share_runs_paused": 0.0,
+    "median_paused_day": null
+   }
+  },
+  "full_identity": {
+   "standard_referral_no_identity_checks": {
+    "fake_accounts_attempted": 60.0,
+    "fraud_reward_paid_inr": 7800.0,
+    "attacker_net_inr": -3832.0,
+    "claims_rejected": 0.0,
+    "honest_day7_savers": 47.0,
+    "honest_cost_per_day7_saver": 149.91,
+    "share_runs_paused": 0.0,
+    "median_paused_day": null
+   },
+   "design_rules_only": {
+    "fake_accounts_attempted": 60.0,
+    "fraud_reward_paid_inr": 7800.0,
+    "attacker_net_inr": -3832.0,
+    "claims_rejected": 0.0,
+    "honest_day7_savers": 47.0,
+    "honest_cost_per_day7_saver": 149.91,
+    "share_runs_paused": 0.0,
+    "median_paused_day": null
+   },
+   "design_plus_pan_final_tranche": {
+    "fake_accounts_attempted": 60.0,
+    "fraud_reward_paid_inr": 6820.0,
+    "attacker_net_inr": -8112.0,
+    "claims_rejected": 0.0,
+    "honest_day7_savers": 47.0,
+    "honest_cost_per_day7_saver": 139.45,
+    "share_runs_paused": 0.0,
+    "median_paused_day": null
+   },
+   "design_plus_pan_all_rewards": {
+    "fake_accounts_attempted": 60.0,
+    "fraud_reward_paid_inr": 1560.0,
+    "attacker_net_inr": -13672.0,
+    "claims_rejected": 0.0,
+    "honest_day7_savers": 35.0,
+    "honest_cost_per_day7_saver": 103.03,
+    "share_runs_paused": 0.0,
+    "median_paused_day": null
+   }
+  },
+  "honest_cost_of_pan_all_rewards": {
+   "day7_savers_no_gate": 47.5,
+   "day7_savers_with_gate": 33.5
+  }
+ },
+ "e3_price_paths": {
+  "2025-12-20": {
+   "price_at_start": 13555.0,
+   "spend_inr_median": 7680.0,
+   "mg_disbursed_median": 548.79,
+   "cost_per_day7_saver_median": 150.85
+  },
+  "2026-01-20": {
+   "price_at_start": 15357.0,
+   "spend_inr_median": 7680.0,
+   "mg_disbursed_median": 474.2,
+   "cost_per_day7_saver_median": 150.85
+  },
+  "2026-02-20": {
+   "price_at_start": 15978.0,
+   "spend_inr_median": 7680.0,
+   "mg_disbursed_median": 463.14,
+   "cost_per_day7_saver_median": 150.85
+  },
+  "2026-03-20": {
+   "price_at_start": 15068.0,
+   "spend_inr_median": 7680.0,
+   "mg_disbursed_median": 505.64,
+   "cost_per_day7_saver_median": 150.85
+  },
+  "2026-04-20": {
+   "price_at_start": 15706.0,
+   "spend_inr_median": 7680.0,
+   "mg_disbursed_median": 496.34,
+   "cost_per_day7_saver_median": 150.85
+  },
+  "2026-05-20": {
+   "price_at_start": 16318.0,
+   "spend_inr_median": 7680.0,
+   "mg_disbursed_median": 480.72,
+   "cost_per_day7_saver_median": 150.85
+  },
+  "2026-06-20": {
+   "price_at_start": 15094.0,
+   "spend_inr_median": 7680.0,
+   "mg_disbursed_median": 517.27,
+   "cost_per_day7_saver_median": 150.85
+  },
+  "2026-07-20": {
+   "price_at_start": 14666.0,
+   "spend_inr_median": 7680.0,
+   "mg_disbursed_median": 511.68,
+   "cost_per_day7_saver_median": 150.85
+  },
+  "2026-08-20": {
+   "price_at_start": 16420.0,
+   "spend_inr_median": 7680.0,
+   "mg_disbursed_median": 477.89,
+   "cost_per_day7_saver_median": 150.85
+  },
+  "2026-09-20": {
+   "price_at_start": 15921.0,
+   "spend_inr_median": 7680.0,
+   "mg_disbursed_median": 498.97,
+   "cost_per_day7_saver_median": 150.85
+  },
+  "2026-10-20": {
+   "price_at_start": 14982.0,
+   "spend_inr_median": 7680.0,
+   "mg_disbursed_median": 527.71,
+   "cost_per_day7_saver_median": 150.85
+  },
+  "2026-11-05": {
+   "price_at_start": 14830.0,
+   "spend_inr_median": 7680.0,
+   "mg_disbursed_median": 567.25,
+   "cost_per_day7_saver_median": 150.85
+  },
+  "_spread": {
+   "mg_max_over_min": 1.22,
+   "inr_max_over_min": 1.0
+  }
+ },
+ "e4_breakeven": {
+  "cost_per_saver_used": 151.99,
+  "grid": {
+   "take=0.015,monthly_churn=0.05": {
+    "year1_margin_per_retained_saver_inr": 388.1,
+    "breakeven_day30_retention": 0.357,
+    "margin_at_p30_0.35_inr": 149.3
+   },
+   "take=0.015,monthly_churn=0.10": {
+    "year1_margin_per_retained_saver_inr": 308.8,
+    "breakeven_day30_retention": 0.448,
+    "margin_at_p30_0.35_inr": 121.6
+   },
+   "take=0.015,monthly_churn=0.15": {
+    "year1_margin_per_retained_saver_inr": 249.8,
+    "breakeven_day30_retention": 0.554,
+    "margin_at_p30_0.35_inr": 100.9
+   },
+   "take=0.020,monthly_churn=0.05": {
+    "year1_margin_per_retained_saver_inr": 517.4,
+    "breakeven_day30_retention": 0.259,
+    "margin_at_p30_0.35_inr": 199.1
+   },
+   "take=0.020,monthly_churn=0.10": {
+    "year1_margin_per_retained_saver_inr": 411.7,
+    "breakeven_day30_retention": 0.325,
+    "margin_at_p30_0.35_inr": 162.1
+   },
+   "take=0.020,monthly_churn=0.15": {
+    "year1_margin_per_retained_saver_inr": 333.1,
+    "breakeven_day30_retention": 0.402,
+    "margin_at_p30_0.35_inr": 134.6
+   },
+   "take=0.030,monthly_churn=0.05": {
+    "year1_margin_per_retained_saver_inr": 776.2,
+    "breakeven_day30_retention": 0.161,
+    "margin_at_p30_0.35_inr": 298.7
+   },
+   "take=0.030,monthly_churn=0.10": {
+    "year1_margin_per_retained_saver_inr": 617.6,
+    "breakeven_day30_retention": 0.202,
+    "margin_at_p30_0.35_inr": 243.1
+   },
+   "take=0.030,monthly_churn=0.15": {
+    "year1_margin_per_retained_saver_inr": 499.6,
+    "breakeven_day30_retention": 0.25,
+    "margin_at_p30_0.35_inr": 201.9
+   }
+  }
+ },
+ "e5_farming_economics": {
+  "50": {
+   "attacker_net_inr_median": 2168.0,
+   "reward_paid_inr_median": 7800.0
+  },
+  "100": {
+   "attacker_net_inr_median": -832.0,
+   "reward_paid_inr_median": 7800.0
+  },
+  "150": {
+   "attacker_net_inr_median": -3832.0,
+   "reward_paid_inr_median": 7800.0
+  },
+  "200": {
+   "attacker_net_inr_median": -6832.0,
+   "reward_paid_inr_median": 7800.0
+  },
+  "300": {
+   "attacker_net_inr_median": -12832.0,
+   "reward_paid_inr_median": 7800.0
+  },
+  "_breakeven_identity_cost_inr": 86.0
+ }
+}
